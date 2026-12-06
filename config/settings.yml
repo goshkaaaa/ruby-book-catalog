@@ -1,0 +1,41 @@
+application:
+  name: historical_fiction_catalog
+  log_level: info
+  log_file: logs/app.log
+
+source:
+  url: "https://books.toscrape.com/catalogue/category/books/historical-fiction_4/index.html"
+  timeout: 15
+  delay: 1
+  max_pages: 2
+  respect_robots: true
+  item_selector: "article.product_pod"
+  next_page_selector: "li.next a"
+
+  fields:
+    name:         { selector: "h3 a", attr: title, required: true }
+    url:          { selector: "h3 a", attr: href }
+    price:        { selector: ".price_color", normalize: price }
+    rating:       { selector: "p.star-rating", attr: class, normalize: rating }
+    in_stock:     { selector: ".availability", normalize: stock }
+    image_url:    { selector: ".image_container img", attr: src }
+    category:     { selector: ".page-header h1", scope: page }
+
+database:
+  adapter: sqlite
+  path: data/historical_fiction.sqlite3
+  table: historical_fiction_books
+
+output:
+  directory: output
+  format: json
+  filename: historical_fiction_catalog
+
+images:
+  enabled: false
+  directory: output/images
+  threads: 4
+
+archive:
+  enabled: false
+  path: output/export.zip

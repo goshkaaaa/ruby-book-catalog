@@ -1,0 +1,8 @@
+/logs/*
+!/logs/.gitkeep
+/data/*
+!/data/.gitkeep
+/output/*
+!/output/.gitkeep
+.env
+*.sqlite3
