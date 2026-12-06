@@ -233,7 +233,7 @@ class DslTest < Minitest::Test
     assert_equal 1, pipelines.size
     p = pipelines.first
     assert_empty p.errors
-    assert_equal "Фентезі до £40", p.name
+    assert_equal "Історична проза до £35", p.name
     assert_equal 7, p.fields.size
     assert_equal 3, p.filters.size
     assert_equal 2, p.exports.size

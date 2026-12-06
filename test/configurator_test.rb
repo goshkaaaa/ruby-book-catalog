@@ -28,9 +28,9 @@ class ConfiguratorTest < Minitest::Test
 
   def test_project_settings_file_is_valid
     c = Configurator.load(File.expand_path("../config/settings.yml", __dir__))
-    assert_equal "fantasy_catalog", c.application[:name]
+    assert_equal "historical_fiction_catalog", c.application[:name]
     assert_equal 7, c.source[:fields].size
-    assert_equal "output/fantasy_catalog.json", c.outputs.first[:path]
+    assert_equal "output/historical_fiction_catalog.json", c.outputs.first[:path]
     assert_equal "sqlite", c.dig(:database, :adapter)
   end
 

@@ -1,10 +1,10 @@
 application:
-  name: fantasy_catalog
+  name: historical_fiction_catalog
   log_level: info
   log_file: logs/app.log
 
 source:
-  url: "https://books.toscrape.com/catalogue/category/books/fantasy_19/index.html"
+  url: "https://books.toscrape.com/catalogue/category/books/historical-fiction_4/index.html"
   timeout: 15
   delay: 1
   max_pages: 2
@@ -23,13 +23,13 @@ source:
 
 database:
   adapter: sqlite
-  path: data/fantasy.sqlite3
-  table: fantasy_books
+  path: data/historical_fiction.sqlite3
+  table: historical_fiction_books
 
 output:
   directory: output
   format: json
-  filename: fantasy_catalog
+  filename: historical_fiction_catalog
 
 images:
   enabled: false

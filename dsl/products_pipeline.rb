@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
-pipeline "Фентезі до £40" do
-  source "https://books.toscrape.com/catalogue/category/books/fantasy_19/index.html",
+pipeline "Історична проза до £35" do
+  source "https://books.toscrape.com/catalogue/category/books/historical-fiction_4/index.html",
          timeout: 15, delay: 1, max_pages: 2, next_page: "li.next a"
 
   extract items: "article.product_pod" do
@@ -14,14 +14,14 @@ pipeline "Фентезі до £40" do
     field :category,     selector: ".page-header h1", scope: :page
   end
 
-  filter(:price) { |price| price && price.positive? && price <= 40 }
+  filter(:price) { |price| price && price.positive? && price <= 35 }
   filter(:rating) { |rating| rating && rating >= 3 }
   filter(:in_stock) { |in_stock| in_stock == true }
 
-  save_to :sqlite, table: "fantasy_selection", path: "data/fantasy_selection.sqlite3"
-  export :json, path: "output/fantasy_selection.json"
-  export :csv,  path: "output/fantasy_selection.csv"
+  save_to :sqlite, table: "historical_fiction_selection", path: "data/historical_fiction_selection.sqlite3"
+  export :json, path: "output/historical_fiction_selection.json"
+  export :csv,  path: "output/historical_fiction_selection.csv"
 
-  download_images to: "output/images", threads: 4
-  archive_to "output/fantasy_selection.zip"
+  download_images to: "output/historical_fiction_covers", threads: 4
+  archive_to "output/historical_fiction_selection.zip"
 end
